@@ -16,6 +16,10 @@ TIMEOUT_SECONDS = (5, 15)  # (connect, read) timeouts in seconds
 class GitHubConnector(BaseConnector):
     name = "github"
 
+    @property
+    def state_key(self) -> str:
+        return f"github:{self._owner}"
+
     def __init__(self, owner: str, per_page: int = 30) -> None:
         self._owner = owner
         self._per_page = per_page

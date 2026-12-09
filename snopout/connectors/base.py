@@ -20,3 +20,7 @@ class BaseConnector(ABC):
     @abstractmethod
     def transform(self, raw: dict[str, Any]) -> Record:
         """Convert one raw item from the source into a standard Record."""
+
+    @property
+    def state_key(self) -> str:
+        return self.name
