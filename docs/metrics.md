@@ -28,3 +28,12 @@ numbers:
 - Caveat: zero duplicates is enforced by the UNIQUE constraint. This experiment verifies the full path (connector, transform, loader, database) and shows the contrast with the control. The source is a fake. Items deleted at the source are not handled
 
 - Verified zero duplicated keys after 20 repeated syncs of 500 items (a plain-INSERT control produced 10,000 rows), while a source edit updated exactly 100 rows in place.
+
+
+## M6: Crash recovery
+(rough note)
+
+- Setup: FakeConnector, 500 items, process killed with os._exit mid-transaction at page 100, then restarted, file-based SQLite
+- After crash: 198 rows committed, cursor = 198, run left as 'running'
+- After resume: 500 rows, 0 duplicated keys, content identical to an uncrashed run: True
+- Caveat: simulated process crash (not power loss), fake source, single crash point

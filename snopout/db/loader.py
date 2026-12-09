@@ -13,12 +13,15 @@ UPSERT_SQL = (
 )
 
 
-def upsert_records(conn: sqlite3.Connection, records: Iterable[Record]) -> int:
+def write_records(conn: sqlite3.Connection, records: Iterable[Record]) -> int:
     rows = [(r.connector, r.external_id, json.dumps(r.payload, sort_keys=True), r.updated_at) for r in records]
-    with conn:
-        conn.executemany(UPSERT_SQL, rows)
+    conn.executemany(UPSERT_SQL, rows)
     return len(rows)
 
+
+def upsert_records(conn: sqlite3.Connection, records: Iterable[Record]) -> int:
+    with conn:
+        return write_records(conn, records)
 
 def count_records(conn: sqlite3.Connection) -> int:
     return conn.execute("SELECT COUNT(*) FROM records").fetchone()[0]
