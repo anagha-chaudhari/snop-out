@@ -37,3 +37,13 @@ numbers:
 - After crash: 198 rows committed, cursor = 198, run left as 'running'
 - After resume: 500 rows, 0 duplicated keys, content identical to an uncrashed run: True
 - Caveat: simulated process crash (not power loss), fake source, single crash point
+
+
+## M8: Automated tests
+
+- Command: python -m pytest --cov=snopout --cov-report=term-missing -q
+- Tests: 65 passed (HTTP mocked with the `responses` library, no real network)
+- Line coverage: 98% of snopout/ (477 statements, 9 missed, excluding `if __name__ == '__main__'` demo blocks). First measurement was 93%, because faulty.py was at 0% until its own tests were added
+- 100% covered: auth.py, schemas.py, github.py, loader.py, state.py, validate.py, base.py, faulty.py
+- Known gaps: api/main.py 45, 47; basic_auth.py 32-33, 41; config.py 19; registry.py 33; retry.py 29; runner.py 64
+- Caveat: mocked responses can drift from the real APIs. Coverage shows what ran, not that it is correct
